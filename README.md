@@ -15,9 +15,9 @@ services. At least 4 operations must be implemented.
 2.2 Trainer Functions
 Trainers manage their working hours and access limited member data. At least 2 operations must
 be implemented.
-● Set Availability: Define time windows when available for sessions or classes. Prevent overlap. -
+● Set Availability: Define time windows when available for sessions or classes. Prevent overlap. 
 ● Schedule View: See assigned PT sessions and classes. -
-● Member Lookup: Search by name (case-insensitive) and view current goal and last metric. No editing rights.
+● Member Lookup: Search by name (case-insensitive) and view current goal and last metric. No editing rights. -
 
 2.3 Administrative Staff Functions
 Admins coordinate resources and simulate payments. At least 2 operations must be implemented.
