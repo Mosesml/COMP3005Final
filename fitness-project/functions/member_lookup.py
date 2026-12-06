@@ -1,33 +1,33 @@
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, func
 from sqlalchemy.exc import IntegrityError
 from database import new_engine
-from entities import Member
+from entities import Member, Health, Weight
 
-# ● User Registration: Create a new member with unique email and basic profile info. -
+# ● Member Lookup: Search by name (case-insensitive) and view current goal and last metric. No editing rights. -
 
-def member_lookup(name, email, password):
-  name = name.strip()
-  email = email.strip().lower
-
-  if not name or not email or not password:
-    print("missing reqs, try entering again")
-    return
+def member_lookup(name):
   # from sqlalc docs, starting a seesion for us to create a member
   with Session(new_engine) as session:
     # first lets check if this already exists
-    if session.scalar(select(Member).where(Member.email == email)):
-      print("THIS ALREADY EXISTS HA")
-      return
-  # create the member by passing in the given params, this allows us to create the user temp, kind like a constructor
-  member = Member(name=name, email=email, password=password)
-  # add em up
-  session.add(member)
+    # case insensitive, we can just ignore capitilization
+    members = session.scalars(select(Member).where(func.lower(Member.name) == name.lower)).all
 
-  # the way we finilize this member is by commiting
-  try:
-    session.commit()
-    print("Member added les go!")
-  except IntegrityError:
-    session.rollback()
-    print("Failed, error occured when adding member")
+    # if there are no members with this lookup
+    if not members:
+      print("No members found under that seach query D:")
+      return
+  for member in members:
+    # long line for something pretty simple, we find the member with the more recent record date by ordering by descending and pickiing the top one
+    # the health_id is just a tiebreaker
+    lastMetrics = session.scalar(select(Health).where(Health.member_id == member.member_id)).order_by(Health.recorded_at.desc(), Health.health_id.desc()).limit(1)
+
+    print("Name:", member.name)
+    print("Weight Target:", member.target_weight)
+
+    if lastMetrics:
+      print("Weight:", lastMetrics.weight)
+      print("Heart Rate:", lastMetrics.heart_rate)
+      print("Record At:", lastMetrics.recorded_at)
+    else:
+      print("No Records")
