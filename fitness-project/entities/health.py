@@ -4,7 +4,7 @@ from sqlalchemy.orm import relationship
 from database import Base
 
 class Health(Base):
-  __tablename__ = "room"
+  __tablename__ = "health"
   # settign the columns from ERD, types and pks
   health_id = Column(Integer, primary_key=True)
   member_id = Column(Integer, ForeignKey("member.member_id"), nullable=False)
