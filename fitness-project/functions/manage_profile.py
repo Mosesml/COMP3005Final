@@ -23,22 +23,36 @@ def updateHeartRate(member_id, heart_rate):
     session.rollback()
     print("Failed, error occured when updating heart rate")
 
-def updateWeightTarget(member_id, heart_rate, weight, target_weight):
-  heart_rate = heart_rate
+def updateWeight(member_id, weight):
   weight = weight
-  target_weight = target_weight
 
   # from sqlalc docs, starting a seesion for us to create a member
   with Session(new_engine) as session:
-    updateWeightTarget = (update(Health).where(Health.member_id = member_id).values(heart_rate = heart_rate, ))
+    updateWeight = (update(Health).where(Health.member_id = member_id).values(weight = weight, ))
   # add em up
-  session.execute(updateWeightTarget)
+  session.execute(updateWeight)
 
   # the way we finilize this member is by commiting
   try:
     session.commit()
-    print("Member added les go!")
+    print("Weight Updated!")
   except IntegrityError:
     session.rollback()
-    print("Failed, error occured when adding member")
-        updateUser = (update(Member).where(Member.member_id = member_id).values(target_weight = target_weight))
+    print("Failed, error occured when updating weight")
+
+def updateWeightTarget(member_id, target_weight):
+  target_weight = target_weight
+
+  # from sqlalc docs, starting a seesion for us to create a member
+  with Session(new_engine) as session:
+    updateUser = (update(Member).where(Member.member_id = member_id).values(target_weight = target_weight))
+  # add em up
+  session.execute(updateUser)
+
+  # the way we finilize this member is by commiting
+  try:
+    session.commit()
+    print("Weight Target updated!")
+  except IntegrityError:
+    session.rollback()
+    print("Failed, error occured updating weight target")
