@@ -16,12 +16,12 @@ def updateHeartRate(member_id, heart_rate):
     session.add(updateHealth) 
 
   # the way we finilize this member is by commiting
-  try:
-    session.commit()
-    print("Heart Rate Updated!")
-  except IntegrityError:
-    session.rollback()
-    print("Failed, error occured when updating heart rate")
+    try:
+      session.commit()
+      print("Heart Rate Updated!")
+    except IntegrityError:
+      session.rollback()
+      print("Failed, error occured when updating heart rate")
 
 def updateWeight(member_id, weight):
   weight = weight
@@ -33,33 +33,33 @@ def updateWeight(member_id, weight):
     session.add(updateWeight)
 
   # the way we finilize this member is by commiting
-  try:
-    session.commit()
-    print("Weight Updated!")
-  except IntegrityError:
-    session.rollback()
-    print("Failed, error occured when updating weight")
+    try:
+      session.commit()
+      print("Weight Updated!")
+    except IntegrityError:
+      session.rollback()
+      print("Failed, error occured when updating weight")
 
 def updateWeightTarget(member_id, target_weight):
   target_weight = target_weight
 
   # from sqlalc docs, starting a seesion for us to create a member
   with Session(new_engine) as session:
-    updateUser = Member(member_id=member_id, target_weight=target_weight)
+    updateUser = update(Member).where(Member.member_id == member_id).values(target_weight=target_weight)
   # add em up
-    session.add(updateUser)
+    session.execute(updateUser)
 
   # the way we finilize this member is by commiting
-  try:
-    session.commit()
-    print("Weight Target updated!")
-  except IntegrityError:
-    session.rollback()
-    print("Failed, error occured updating weight target")
+    try:
+      session.commit()
+      print("Weight Target updated!")
+    except IntegrityError:
+      session.rollback()
+      print("Failed, error occured updating weight target")
 
 def updatePersonals(member_id, name, email):
   name = name.strip()
-  email = email.strip().lower
+  email = email.strip().lower()
 
   if not name or not email:
     print("you need an email or name bud")
@@ -72,9 +72,9 @@ def updatePersonals(member_id, name, email):
     session.execute(updateUser)
 
   # the way we finilize this member is by commiting
-  try:
-    session.commit()
-    print("Personal details updated!")
-  except IntegrityError:
-    session.rollback()
-    print("Failed")
+    try:
+      session.commit()
+      print("Personal details updated!")
+    except IntegrityError:
+      session.rollback()
+      print("Failed")
