@@ -11,9 +11,9 @@ def updateHeartRate(member_id, heart_rate):
 
   # from sqlalc docs, starting a seesion for us to create a member
   with Session(new_engine) as session:
-    updateHealth = (update(Health).where(Health.member_id == member_id).values(heart_rate = heart_rate, ))
+    updateHealth = Health(member_id=member_id, heart_rate=heart_rate)
   # add em up
-    session.execute(updateHealth) 
+    session.add(updateHealth) 
 
   # the way we finilize this member is by commiting
   try:
@@ -28,9 +28,9 @@ def updateWeight(member_id, weight):
 
   # from sqlalc docs, starting a seesion for us to create a member
   with Session(new_engine) as session:
-    updateWeight = (update(Health).where(Health.member_id == member_id).values(weight = weight, ))
+    updateWeight = Health(member_id=member_id, weight=weight)
   # add em up
-    session.execute(updateWeight)
+    session.add(updateWeight)
 
   # the way we finilize this member is by commiting
   try:
@@ -45,9 +45,9 @@ def updateWeightTarget(member_id, target_weight):
 
   # from sqlalc docs, starting a seesion for us to create a member
   with Session(new_engine) as session:
-    updateUser = (update(Member).where(Member.member_id == member_id).values(target_weight = target_weight))
+    updateUser = Member(member_id=member_id, target_weight=target_weight)
   # add em up
-    session.execute(updateUser)
+    session.add(updateUser)
 
   # the way we finilize this member is by commiting
   try:
@@ -56,3 +56,25 @@ def updateWeightTarget(member_id, target_weight):
   except IntegrityError:
     session.rollback()
     print("Failed, error occured updating weight target")
+
+def updatePersonals(member_id, name, email):
+  name = name.strip()
+  email = email.strip().lower
+
+  if not name or not email:
+    print("you need an email or name bud")
+    return
+
+  # from sqlalc docs, starting a seesion for us to create a member
+  with Session(new_engine) as session:
+    updateUser = update(Member).where(Member.member_id == member_id).values(name=name, email = email)
+  # add em up
+    session.execute(updateUser)
+
+  # the way we finilize this member is by commiting
+  try:
+    session.commit()
+    print("Personal details updated!")
+  except IntegrityError:
+    session.rollback()
+    print("Failed")
