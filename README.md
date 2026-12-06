@@ -25,3 +25,9 @@ Admins coordinate resources and simulate payments. At least 2 operations must be
 ● Equipment Maintenance: Log issues, track repair status, associate with room/equipment.
 ● Class Management: Define new classes, assign trainers/rooms/time, update schedules. -
 ● Billing & Payment: Generate bills, add line items, record payments. Simulate status updates.
+
+Sources
+
+Datetime: https://stackoverflow.com/questions/13370317/sqlalchemy-default-datetime?__cf_chl_tk=ClLxGgsPA8q5Z7ukkAG4Z6Qwiv8vBemf4C6Mx1Ibzr7RVKj0UFGko4eX58hBvqJY4ey6YYFEuoJBaLLf-zj9A4Xepmqd-jibEiduRMzbvZxIGK8qMm1QHxltuQgQoe89VX_STy0qqXx4wx4c_zGsvNSW4v71IjnpdyUh
+
+Setup: https://www.learndatasci.com/tutorials/using-databases-python-postgres-sqlalchemy-and-alembic/
