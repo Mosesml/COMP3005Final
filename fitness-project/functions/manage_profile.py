@@ -11,9 +11,9 @@ def updateHeartRate(member_id, heart_rate):
 
   # from sqlalc docs, starting a seesion for us to create a member
   with Session(new_engine) as session:
-    updateHealth = (update(Health).where(Health.member_id = member_id).values(heart_rate = heart_rate, ))
+    updateHealth = (update(Health).where(Health.member_id == member_id).values(heart_rate = heart_rate, ))
   # add em up
-  session.execute(updateHealth)
+    session.execute(updateHealth) 
 
   # the way we finilize this member is by commiting
   try:
@@ -28,9 +28,9 @@ def updateWeight(member_id, weight):
 
   # from sqlalc docs, starting a seesion for us to create a member
   with Session(new_engine) as session:
-    updateWeight = (update(Health).where(Health.member_id = member_id).values(weight = weight, ))
+    updateWeight = (update(Health).where(Health.member_id == member_id).values(weight = weight, ))
   # add em up
-  session.execute(updateWeight)
+    session.execute(updateWeight)
 
   # the way we finilize this member is by commiting
   try:
@@ -45,9 +45,9 @@ def updateWeightTarget(member_id, target_weight):
 
   # from sqlalc docs, starting a seesion for us to create a member
   with Session(new_engine) as session:
-    updateUser = (update(Member).where(Member.member_id = member_id).values(target_weight = target_weight))
+    updateUser = (update(Member).where(Member.member_id == member_id).values(target_weight = target_weight))
   # add em up
-  session.execute(updateUser)
+    session.execute(updateUser)
 
   # the way we finilize this member is by commiting
   try:
