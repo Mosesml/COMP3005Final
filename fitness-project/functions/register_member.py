@@ -20,7 +20,7 @@ def register_member(name, email, password):
       print("THIS ALREADY EXISTS HA")
       return
   # create the member by passing in the given params, this allows us to create the user temp, kind like a constructor
-  member = Member(name=name, email=email)
+  member = Member(name=name, email=email, password=password)
   # add em up
   session.add(member)
 
