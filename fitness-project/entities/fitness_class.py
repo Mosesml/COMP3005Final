@@ -16,7 +16,7 @@ class FitnessClass(Base):
   capacity = Column(Integer, nullable=False)
 
   trainer = relationship("Trainer")
-  room = relationship("Room")
+  room = relationship("Room", lazy="joined")
   admin = relationship("Admin")
 
   __tableargs__ = (

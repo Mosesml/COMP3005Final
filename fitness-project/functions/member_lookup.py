@@ -11,7 +11,7 @@ def member_lookup(name):
   with Session(new_engine) as session:
     # first lets check if this already exists
     # case insensitive, we can just ignore capitilization
-    members = session.scalars(select(Member).where(func.lower(Member.name) == name.lower)).all
+    members = session.scalars(select(Member).where(func.lower(Member.name) == name.lower)).all()
 
     # if there are no members with this lookup
     if not members:
