@@ -5,11 +5,11 @@ from sqlalchemy.orm import Session, func
 from sqlalchemy.exc import IntegrityError
 from database import new_engine
 from entities import FitnessClass
-from functions.class_management import validateSchedule
+from functions.class_management import checkSchedule
 
 # ● Member Lookup: Search by name (case-insensitive) and view current goal and last metric. No editing rights. -
 
-def bookRoom(class_id, start_time, end_time):
+def bookRoom(class_id, room_id):
   with Session(new_engine) as session:
     fitnessClass = session.get(FitnessClass, class_id)
 
@@ -17,15 +17,14 @@ def bookRoom(class_id, start_time, end_time):
       print("Class doesn't exist")
       return
 
-    if not checkSchedule(session, fitnessClass.trainer_id, fitnessClass.room_id, start_time, end_time, fitnessClass.capacity, class_id):
+    if not checkSchedule(session, fitnessClass.trainer_id, fitnessClass.room_id, fitnessClass.start_time, fitnessClass.end_time, fitnessClass.capacity, class_id):
       return
-  # auto detect chantges, we update by setting instead of using update()
-  fitnessClass.start_time = start_time
-  fitnessClass.end_time = end_time
+
+  fitnessClass.room_id = room_id
 
   try:
     session.commit()
-    print("Class updated!!")
+    print("Room booked!!")
   except IntegrityError:
     session.rollback()
-    print("Failed to update class :(")
+    print("Failed to book class :(")
