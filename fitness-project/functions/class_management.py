@@ -71,7 +71,7 @@ def createClass(admin_id, name, trainer_id, room_id, start_time, end_time, capac
 
 def updateClass(class_id, start_time, end_time):
   with Session(new_engine) as session:
-    fitnessClass = session.get(FitnessClass, class_id, with_for_update={"of": FitnessClass})
+    fitnessClass = session.get(FitnessClass, class_id)
 
     if not fitnessClass:
       print("Class doesn't exist")
@@ -79,7 +79,7 @@ def updateClass(class_id, start_time, end_time):
 
     if not checkSchedule(session, fitnessClass.trainer_id, fitnessClass.room_id, start_time, end_time, fitnessClass.capacity, class_id):
       return
-
+  # auto detect chantges, we update by setting instead of using update()
   fitnessClass.start_time = start_time
   fitnessClass.end_time = end_time
 
