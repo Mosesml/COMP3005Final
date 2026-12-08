@@ -17,6 +17,10 @@ def userLogin(userRole, userEmail, userPass):
     else:
       return None
 
+    if currUser is None or currUser.password != userPass:
+      print("Invalid email or password")
+      return None
+
     print("logged in")
 
     if userRole == "member":

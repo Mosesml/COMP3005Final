@@ -17,11 +17,11 @@ def schedule_view(trainer_id):
     if not classes:
       print("No classes found under that seach query D:")
       return
-  for fClass in classes:
-    print(" ")
-    print("Class ID:", fClass.class_id)
-    print("Class Name:", fClass.name)
-    print("Room:", fClass.room.name)
-    print("Start Time:", fClass.start_time)
-    print("End Time:", fClass.end_time)
-    print("Capacity:", fClass.capacity)
+    for fClass in classes:
+      print(" ")
+      print("Class ID:", fClass.class_id)
+      print("Class Name:", fClass.name)
+      print("Room:", fClass.room.name)
+      print("Start Time:", fClass.start_time)
+      print("End Time:", fClass.end_time)
+      print("Capacity:", fClass.capacity)

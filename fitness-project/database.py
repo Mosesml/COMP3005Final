@@ -34,13 +34,12 @@ def createTrigger():
           WHERE class_id = NEW.class_id
         ) THEN
           RAISE EXCEPTION 'This class is full >:('
-          # integrity error
-          USING ERRCODE = 'check_violation'
+          USING ERRCODE = 'check_violation';
         END IF;
 
         RETURN NEW;
 
-      END
+      END;
       $$ LANGUAGE plgsql;
     """))
 

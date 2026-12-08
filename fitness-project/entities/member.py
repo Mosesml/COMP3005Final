@@ -13,5 +13,5 @@ class Member(Base):
 
   __table_args__ = (
     # Setting the constraint that the weight is reasonable
-    CheckConstraint("target_weight > 0 AND target_weight < 1000")
+    CheckConstraint("target_weight > 0 AND target_weight < 1000"),
   )

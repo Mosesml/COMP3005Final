@@ -12,10 +12,13 @@ def register(member_id, class_id):
     currMember = session.get(Member, member_id)
     currFitnessClass = session.get(FitnessClass, class_id)
 
-    if session.get(Registration, (class_id, class_id)):
-      print("Arleady registed!")
+    if currMember is None or currFitnessClass is None:
+      print("Member or class does not exist")
       return
 
+    if session.get(Registration, (class_id, member_id)):
+      print("Arleady registed!")
+      return
 
     if session.scalar(select(func.count()).select_from(Registration).where(Registration.class_id == class_id)) >= currFitnessClass.capacity:
       print("This class is full you cannot join at this time D:")

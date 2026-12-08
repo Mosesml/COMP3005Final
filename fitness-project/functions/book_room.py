@@ -20,11 +20,11 @@ def bookRoom(class_id, room_id):
     if not checkSchedule(session, fitnessClass.trainer_id, room_id, fitnessClass.start_time, fitnessClass.end_time, fitnessClass.capacity, class_id):
       return
 
-  fitnessClass.room_id = room_id
+    fitnessClass.room_id = room_id
 
-  try:
-    session.commit()
-    print("Room booked!!")
-  except IntegrityError:
-    session.rollback()
-    print("Failed to book class :(")
+    try:
+      session.commit()
+      print("Room booked!!")
+    except IntegrityError:
+      session.rollback()
+      print("Failed to book class :(")

@@ -16,7 +16,7 @@ def register_member(name, email, password):
   # from sqlalc docs, starting a seesion for us to create a member
   with Session(new_engine) as session:
     # first lets check if this already exists
-    if session.scalars(select(Member).where(Member.email == email)) is not None:
+    if session.scalar(select(Member).where(Member.email == email)) is not None:
       print("THIS ALREADY EXISTS HA")
       return
   # create the member by passing in the given params, this allows us to create the user temp, kind like a constructor

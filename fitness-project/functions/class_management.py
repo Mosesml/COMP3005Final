@@ -51,22 +51,22 @@ def createClass(admin_id, name, trainer_id, room_id, start_time, end_time, capac
     if not checkSchedule(session, trainer_id, room_id, start_time, end_time, capacity):
       return
 
-  session.add(FitnessClass(
-    admin_id=admin_id,
-    name=name,
-    trainer_id=trainer_id,
-    room_id=room_id,
-    start_time=start_time,
-    end_time=end_time,
-    capacity=capacity
-  ))
+    session.add(FitnessClass(
+      admin_id=admin_id,
+      name=name,
+      trainer_id=trainer_id,
+      room_id=room_id,
+      start_time=start_time,
+      end_time=end_time,
+      capacity=capacity
+    ))
 
-  try:
-    session.commit()
-    print("You just created a class!")
-  except IntegrityError:
-    session.rollback()
-    print("Failed to make the class D:")
+    try:
+      session.commit()
+      print("You just created a class!")
+    except IntegrityError:
+      session.rollback()
+      print("Failed to make the class D:")
 
 
 def updateClass(class_id, start_time, end_time):
@@ -80,12 +80,12 @@ def updateClass(class_id, start_time, end_time):
     if not checkSchedule(session, fitnessClass.trainer_id, fitnessClass.room_id, start_time, end_time, fitnessClass.capacity, class_id):
       return
   # auto detect chantges, we update by setting instead of using update()
-  fitnessClass.start_time = start_time
-  fitnessClass.end_time = end_time
+    fitnessClass.start_time = start_time
+    fitnessClass.end_time = end_time
 
-  try:
-    session.commit()
-    print("Class updated!!")
-  except IntegrityError:
-    session.rollback()
-    print("Failed to update class :(")
+    try:
+      session.commit()
+      print("Class updated!!")
+    except IntegrityError:
+      session.rollback()
+      print("Failed to update class :(")

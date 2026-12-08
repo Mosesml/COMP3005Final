@@ -46,11 +46,10 @@ def updateWeightTarget(member_id, target_weight):
   # from sqlalc docs, starting a seesion for us to create a member
   with Session(new_engine) as session:
     updateUser = update(Member).where(Member.member_id == member_id).values(target_weight=target_weight)
-  # add em up
-    session.execute(updateUser)
 
   # the way we finilize this member is by commiting
     try:
+      session.execute(updateUser)
       session.commit()
       print("Weight Target updated!")
     except IntegrityError:

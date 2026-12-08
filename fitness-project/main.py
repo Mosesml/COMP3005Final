@@ -178,14 +178,14 @@ def adminMenu(admin_id):
           room_id = int(input("Room for class (ID): "))
           capacity = int(input("Class capacity: "))
 
-          start_time = datetime(input("Start time (YYYY-MM-DD Hour:Minutes): "), "%Y-%m-%d %H:%M")
-          end_time = datetime(input("End time (YYYY-MM-DD Hour:Minutes): "), "%Y-%m-%d %H:%M")
+          start_time = datetime.strptime(input("Start time (YYYY-MM-DD Hour:Minutes): "), "%Y-%m-%d %H:%M")
+          end_time = datetime.strptime(input("End time (YYYY-MM-DD Hour:Minutes): "), "%Y-%m-%d %H:%M")
 
           createClass(admin_id, class_name, trainer_id, room_id, start_time, end_time, capacity)
         case "1":
           class_id = int(input("Class (ID): "))
-          start_time = datetime(input("Start time (YYYY-MM-DD Hour:Minutes): "), "%Y-%m-%d %H:%M")
-          end_time = datetime(input("End time (YYYY-MM-DD Hour:Minutes): "), "%Y-%m-%d %H:%M")
+          start_time = datetime.strptime(input("Start time (YYYY-MM-DD Hour:Minutes): "), "%Y-%m-%d %H:%M")
+          end_time = datetime.strptime(input("End time (YYYY-MM-DD Hour:Minutes): "), "%Y-%m-%d %H:%M")
 
           updateClass(class_id, start_time, end_time)
         case "2":
