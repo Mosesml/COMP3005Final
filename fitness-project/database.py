@@ -11,7 +11,7 @@ url = URL.create(
   database="fitness-project"
 )
 
-new_engine = create_engine(url, echo=True, hide_parameters=True)
+new_engine = create_engine(url, echo=False, hide_parameters=True)
 
 Base = declarative_base()
 
