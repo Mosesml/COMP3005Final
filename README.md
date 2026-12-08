@@ -9,8 +9,8 @@ services. At least 4 operations must be implemented.
 ● Profile Management: Update personal details, fitness goals (e.g., weight target), and input new health metrics (e.g., weight, heart rate). -
 ● Health History: Log multiple metric entries; do not overwrite. Must support time-stamped entries. -
 ● Dashboard: Show latest health stats, active goals, past class count, upcoming sessions. 
-● PT Session Scheduling: Book or reschedule training with a trainer, validating availability and room conflicts. -
-● Group Class Registration: Register for scheduled classes if capacity permits.
+● PT Session Scheduling: Book or reschedule training with a trainer, validating availability and room conflicts. 
+● Group Class Registration: Register for scheduled classes if capacity permits. -
 
 2.2 Trainer Functions
 Trainers manage their working hours and access limited member data. At least 2 operations must
