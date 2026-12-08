@@ -19,12 +19,12 @@ def main():
 
 def profileMenu(member_id):
   while True:
-    print("Profile manager please select an option:")
-    print("0. Update personal details:")
-    print("1. Update your weight target!:")
-    print("2. Update current weight:")
-    print("3. Update HR:")
-    print("4 Exit:")
+    print("\nProfile manager please select an option")
+    print("0. Update personal details")
+    print("1. Update your weight target!")
+    print("2. Update current weight")
+    print("3. Update HR")
+    print("4 Exit")
     userChoice = input("Enter choice here: ")
     match userChoice:
       case "0":
@@ -46,3 +46,106 @@ def profileMenu(member_id):
       case "_":
         "Invalid choice"
         return
+      
+def healthMenu(member_id):
+  while True:
+      print("\nHealth Menu, please select an option")
+      print("0. View Health History")
+      print("1. Log Weight!")
+      print("2. Log Heart Rate")
+      print("3. Exit")
+      userChoice = input("Enter choice here: ")
+      match userChoice:
+        case "0":
+          showHistory(member_id)
+        case "1":
+          new_weight = float(input("Enter your most recent weight log: "))
+          updateWeight(member_id, new_weight)
+        case "2":
+          new_hr = int(input("Enter your most recent heart rate: "))
+          updateHeartRate(member_id, new_hr)
+        case "3":
+          return
+        case "_":
+          "Invalid choice"
+          return
+
+def memberMenu(member_id):
+  while True:
+      print("\nMember Menu, please select an option")
+      print("0. Manage Profile")
+      print("1. See Health History")
+      print("2. Register for a group class!")
+      print("3. Exit")
+      userChoice = input("Enter choice here: ")
+      match userChoice:
+        case "0":
+          profileMenu(member_id)
+        case "1":
+          new_weight = float(input("Enter your most recent weight log: "))
+          healthMenu(member_id, new_weight)
+        case "2":
+          seeClasses()
+          class_id = int(input("Class ID: "))
+          register(member_id, class_id)
+        case "3":
+          return
+        case "_":
+          "Invalid choice"
+          return
+
+def trainerMenu(trainer_id):
+  while True:
+      print("\nTrainer Menu, please select an option:")
+      print("0. Lookup a member")
+      print("1. View current Schedule")
+      print("2. Exit")
+      userChoice = input("Enter choice here: ")
+      match userChoice:
+        case "0":
+          member_name = input("Member you want to lookup (name): ")
+          member_lookup(member_name)
+        case "1":
+          schedule_view(trainer_id)
+        case "2":
+          return
+        case "_":
+          "Invalid choice"
+          return
+
+
+def adminMenu(admin_id):
+  while True:
+      print("\nAdmin Menu, please select an option")
+      print("0. Create Class")
+      print("1. Update Classes")
+      print("2. Book Room")
+      print("3. Exit")
+      userChoice = input("Enter choice here: ")
+      match userChoice:
+        case "0":
+          class_name = input("Input name of class to create: ")
+          trainer_id = int(input("Trainer for class (ID): "))
+          room_id = int(input("Room for class (ID): "))
+          capacity = int(input("Class capacity: "))
+
+          start_time = datetime(input("Start time (YYYY-MM-DD Hour:Minutes): "))
+          end_time = datetime(input("End time (YYYY-MM-DD Hour:Minutes): "))
+
+          createClass(admin_id, class_name, trainer_id, room_id, start_time, end_time, capacity)
+        case "1":
+          class_id = int(input("Class (ID): "))
+          start_time = datetime(input("Start time (YYYY-MM-DD Hour:Minutes): "))
+          end_time = datetime(input("End time (YYYY-MM-DD Hour:Minutes): "))
+
+          updateClass(class_id, start_time, end_time)
+        case "2":
+          class_id = int(input("Class ID: "))
+          room_id = int(input("Room for class (ID): "))
+
+          bookRoom(class_id, room_id)
+        case "3":
+          return
+        case "_":
+          "Invalid choice"
+          return
