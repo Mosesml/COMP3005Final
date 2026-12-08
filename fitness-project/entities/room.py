@@ -9,7 +9,7 @@ class Room(Base):
   name = Column(String, nullable=False)
   capacity = Column(Integer, nullable=False)
 
-  __tableargs__ = (
+  __table_args__ = (
     # Setting the constraint that the cap has to be more than 0 when creaitng a room
-    CheckConstraint("capacity > 0")
+    CheckConstraint("capacity > 0"),
   )

@@ -12,7 +12,7 @@ def register(member_id, class_id):
     currMember = session.get(Member, member_id)
     currFitnessClass = session.get(FitnessClass, class_id)
 
-    if session.get(Registration, (member_id, class_id)):
+    if session.get(Registration, (class_id, class_id)):
       print("Arleady registed!")
       return
 
@@ -34,7 +34,7 @@ def register(member_id, class_id):
 
 def seeClasses():
   with Session(new_engine) as session:
-    classes = session.scalars(select(FitnessClass).order_by(FitnessClass.start_time)).all
+    classes = session.scalars(select(FitnessClass).order_by(FitnessClass.start_time)).all()
 
     for fitnessClass in classes:
       print(" ")
@@ -42,6 +42,6 @@ def seeClasses():
       print("Start Time:", fitnessClass.start_time)
       print("End Time:", fitnessClass.end_time)
       print("Capacity:", fitnessClass.capacity)
-      print("Room:", fitnessClass.room)
-      print("Trainer:", fitnessClass.trainer)
+      print("Room:", fitnessClass.room.name)
+      print("Trainer:", fitnessClass.trainer.name)
       print("Name:", fitnessClass.name)

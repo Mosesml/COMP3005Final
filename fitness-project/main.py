@@ -17,6 +17,56 @@ def main():
   createTrigger()
   createView()
 
+  while True:
+    print("\nFitness Project for COMP 3005")
+    print("0. Register as memeber")
+    print("1. Login as Member!")
+    print("2. Login as Trainer")
+    print("3. Admin")
+    print("4. Exit")
+
+    userChoice = input("Enter choice here: ")
+    match userChoice:
+      case "0":
+        enteredName = input("Enter your name: ")
+        enteredEmail = input("Enter your email: ")
+        enteredPass = input("Enter your password: ")
+
+        register_member(enteredName, enteredEmail, enteredPass)
+      case "1":
+        enteredEmail = input("Enter your email: ")
+        enteredPass = input("Enter your password: ")
+
+        member_id = userLogin("member", enteredEmail, enteredPass)
+
+        if member_id:
+          print("Loggggedddd in!")
+          memberMenu(member_id)
+      case "2":
+        enteredEmail = input("Enter your email: ")
+        enteredPass = input("Enter your password: ")
+        
+
+        trainer_id = userLogin("trainer", enteredEmail, enteredPass)
+
+        if trainer_id:
+          print("Loggggedddd in!")
+          trainerMenu(trainer_id)
+      case "3":
+        enteredEmail = input("Enter your email: ")
+        enteredPass = input("Enter your password: ")
+
+        admin_id = userLogin("admin", enteredEmail, enteredPass)
+
+        if admin_id:
+          print("Loggggedddd in!")
+          adminMenu(admin_id)
+      case "4":
+        return
+      case _:
+        print("Invalid choice")
+        return
+
 def profileMenu(member_id):
   while True:
     print("\nProfile manager please select an option")
@@ -43,8 +93,8 @@ def profileMenu(member_id):
         updateHeartRate(member_id, new_hr)
       case "4":
         return
-      case "_":
-        "Invalid choice"
+      case _:
+        print("Invalid choice")
         return
       
 def healthMenu(member_id):
@@ -66,8 +116,8 @@ def healthMenu(member_id):
           updateHeartRate(member_id, new_hr)
         case "3":
           return
-        case "_":
-          "Invalid choice"
+        case _:
+          print("Invalid choice")
           return
 
 def memberMenu(member_id):
@@ -82,16 +132,15 @@ def memberMenu(member_id):
         case "0":
           profileMenu(member_id)
         case "1":
-          new_weight = float(input("Enter your most recent weight log: "))
-          healthMenu(member_id, new_weight)
+          healthMenu(member_id)
         case "2":
           seeClasses()
           class_id = int(input("Class ID: "))
           register(member_id, class_id)
         case "3":
           return
-        case "_":
-          "Invalid choice"
+        case _:
+          print("Invalid choice")
           return
 
 def trainerMenu(trainer_id):
@@ -109,8 +158,8 @@ def trainerMenu(trainer_id):
           schedule_view(trainer_id)
         case "2":
           return
-        case "_":
-          "Invalid choice"
+        case _:
+          print("Invalid choice")
           return
 
 
@@ -129,14 +178,14 @@ def adminMenu(admin_id):
           room_id = int(input("Room for class (ID): "))
           capacity = int(input("Class capacity: "))
 
-          start_time = datetime(input("Start time (YYYY-MM-DD Hour:Minutes): "))
-          end_time = datetime(input("End time (YYYY-MM-DD Hour:Minutes): "))
+          start_time = datetime(input("Start time (YYYY-MM-DD Hour:Minutes): "), "%Y-%m-%d %H:%M")
+          end_time = datetime(input("End time (YYYY-MM-DD Hour:Minutes): "), "%Y-%m-%d %H:%M")
 
           createClass(admin_id, class_name, trainer_id, room_id, start_time, end_time, capacity)
         case "1":
           class_id = int(input("Class (ID): "))
-          start_time = datetime(input("Start time (YYYY-MM-DD Hour:Minutes): "))
-          end_time = datetime(input("End time (YYYY-MM-DD Hour:Minutes): "))
+          start_time = datetime(input("Start time (YYYY-MM-DD Hour:Minutes): "), "%Y-%m-%d %H:%M")
+          end_time = datetime(input("End time (YYYY-MM-DD Hour:Minutes): "), "%Y-%m-%d %H:%M")
 
           updateClass(class_id, start_time, end_time)
         case "2":
@@ -146,6 +195,9 @@ def adminMenu(admin_id):
           bookRoom(class_id, room_id)
         case "3":
           return
-        case "_":
-          "Invalid choice"
+        case _:
+          print("Invalid choice")
           return
+
+if __name__ == "__main__":
+  main()

@@ -6,7 +6,7 @@ from entities import Trainer, Room, FitnessClass, Admin
 
 # ● Class Management: Define new classes, assign trainers/rooms/time, update schedules. -
 
-def checkSchedule(session, trainer_id, room_id, start_time, end_time, capacity, class_id):
+def checkSchedule(session, trainer_id, room_id, start_time, end_time, capacity, class_id=None):
   if (end_time <= start_time):
     print("Invalid start or end times")
     return False
@@ -18,7 +18,7 @@ def checkSchedule(session, trainer_id, room_id, start_time, end_time, capacity, 
     print("Trainer or room does not exist")
     return False
 
-  if capacity < 0 or capacity > room.capacity:
+  if capacity <= 0 or capacity > room.capacity:
     print("Capacity is wrong")
     return False
 

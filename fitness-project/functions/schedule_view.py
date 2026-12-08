@@ -1,5 +1,5 @@
-from sqlalchemy import select
-from sqlalchemy.orm import Session, func
+from sqlalchemy import select, func
+from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from database import new_engine
 from entities import Member, Health, FitnessClass

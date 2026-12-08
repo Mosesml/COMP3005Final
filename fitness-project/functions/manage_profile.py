@@ -68,11 +68,10 @@ def updatePersonals(member_id, name, email):
   # from sqlalc docs, starting a seesion for us to create a member
   with Session(new_engine) as session:
     updateUser = update(Member).where(Member.member_id == member_id).values(name=name, email = email)
-  # add em up
-    session.execute(updateUser)
 
   # the way we finilize this member is by commiting
     try:
+      session.execute(updateUser)
       session.commit()
       print("Personal details updated!")
     except IntegrityError:

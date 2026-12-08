@@ -7,7 +7,7 @@ from entities import Health
 
 def showHistory(member_id):
   with Session(new_engine) as session:
-    hhistory = session.scalars(select(Health).where(Health.member_id == member_id).order_by(Health.recorded_at.desc())).all()
+    hhistory = session.scalars(select(Health).where(Health.member_id == member_id).order_by(Health.recorded_at.desc(), Health.health_id.desc())).all()
 
     if not hhistory:
       print("user has no records to show :(")

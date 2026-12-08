@@ -3,9 +3,9 @@ from sqlalchemy import Column, Integer, String, CheckConstraint
 from database import Base
 
 class Admin(Base):
-  __tablename__ = "room"
+  __tablename__ = "admin"
   # settign the columns from ERD, types and pks
   admin_id = Column(Integer, primary_key=True)
   name = Column(String, nullable=False)
-  email = Column(Integer, unique=True, nullable=False)
+  email = Column(String, unique=True, nullable=False)
   password = Column(String, nullable=False)
