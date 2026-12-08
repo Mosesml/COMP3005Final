@@ -4,10 +4,10 @@ from getpass import getpass
 
 url = URL.create(
   "postgresql+psycopg2",
-  username="postgres",
+  username="moses",
   password=getpass("Password plz: "),
   host="localhost",
-  port=5433,
+  port=5432,
   database="fitness-project"
 )
 
@@ -40,7 +40,7 @@ def createTrigger():
         RETURN NEW;
 
       END;
-      $$ LANGUAGE plgsql;
+      $$ LANGUAGE plpgsql;
     """))
 
     session.execute(text("""
