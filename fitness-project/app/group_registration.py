@@ -4,7 +4,7 @@ from sqlalchemy import select, func
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from database import new_engine
-from entities import Member, FitnessClass, Registration
+from models import Member, FitnessClass, Registration
 
 def register(member_id, class_id):
   with Session(new_engine) as session:

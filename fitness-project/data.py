@@ -1,6 +1,6 @@
 from database import new_engine
 from sqlalchemy.orm import Session
-from entities import Member, Trainer, Admin, Room
+from models import Member, Trainer, Admin, Room
 
 def dataAdd():
   with Session(new_engine) as session:

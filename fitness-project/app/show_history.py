@@ -3,7 +3,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from database import new_engine
-from entities import Health
+from models import Health
 
 def showHistory(member_id):
   with Session(new_engine) as session:

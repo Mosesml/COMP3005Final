@@ -2,7 +2,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from database import new_engine
-from entities import Member
+from models import Member
 
 # ● User Registration: Create a new member with unique email and basic profile info. -
 

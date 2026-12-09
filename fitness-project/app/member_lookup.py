@@ -2,7 +2,7 @@ from sqlalchemy import select, func
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from database import new_engine
-from entities import Member, Health
+from models import Member, Health
 
 # ● Member Lookup: Search by name (case-insensitive) and view current goal and last metric. No editing rights. -
 

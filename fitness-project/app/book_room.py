@@ -4,10 +4,8 @@ from sqlalchemy import select, func
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from database import new_engine
-from entities import FitnessClass
+from models import FitnessClass
 from functions.class_management import checkSchedule
-
-# ● Member Lookup: Search by name (case-insensitive) and view current goal and last metric. No editing rights. -
 
 def bookRoom(class_id, room_id):
   with Session(new_engine) as session:

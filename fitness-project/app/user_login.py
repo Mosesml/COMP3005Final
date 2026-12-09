@@ -1,7 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from database import new_engine
-from entities import Member, Trainer, Admin
+from models import Member, Trainer, Admin
 
 def userLogin(userRole, userEmail, userPass):
 

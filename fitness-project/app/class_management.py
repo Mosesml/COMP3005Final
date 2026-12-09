@@ -2,7 +2,7 @@ from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from database import new_engine
-from entities import Trainer, Room, FitnessClass, Admin
+from models import Trainer, Room, FitnessClass, Admin
 
 # ● Class Management: Define new classes, assign trainers/rooms/time, update schedules. -
 

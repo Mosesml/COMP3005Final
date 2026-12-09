@@ -2,7 +2,7 @@ from sqlalchemy import select, func
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from database import new_engine
-from entities import Member, Health, FitnessClass
+from models import Member, Health, FitnessClass
 
 # ● Schedule View: See assigned PT sessions and classes. -
 
